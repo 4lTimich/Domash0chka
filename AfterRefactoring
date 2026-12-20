@@ -1,0 +1,66 @@
+#include <cmath>
+#include <iostream>
+
+namespace Calculation {
+    static const double MAX_X = 2.0;
+    static const double MIN_X = 0.0;
+
+    double calculation_func(const double x, const double eps);
+    bool chellange(const double x, int n);
+}
+
+int main() {
+    double eps;
+    double x1, x2;
+    double dx;
+
+    std::cout << "Введите начало, конец, точность и шаг: ";
+    std::cin >> x1 >> x2 >> eps >> dx;
+
+    if (x1 < Calculation::MIN_X) {
+        x1 = Calculation::MIN_X;
+    }
+
+    if (x2 > Calculation::MAX_X) {
+        x2 = Calculation::MAX_X;
+    }
+
+    const int n = (x2 - x1) / dx;
+
+    for (int i = 0; i <= n; i++) {
+        const double x = x1 + i * dx;
+
+        std::cout << "F(" << x << ") = "
+                  << Calculation::calculation_func(x, eps)
+                  << std::endl;
+        system("Пауза");
+    }
+
+    return 0;
+}
+
+namespace Calculation {
+
+    bool chellange(const double x, int n) {
+        const double factor1 = std::pow(x - 1, n + 1);
+        const double factor2 = x * (n + 1) - 2 * n - 3;
+        const double divider = n * n + 3 * n + 1;
+
+        return std::abs(factor1 * factor2 / divider);
+    }
+
+    double calculation_func(const double x, const double eps) {
+        int n = 0;
+        double result = 0;
+        int sign = 1;
+
+        while (chellange(x, n) > eps) {
+            result += sign * std::pow(x - 1, n + 1) / (n + 1);
+            sign *= -1;
+            n++;
+        }
+
+        return result;
+    }
+
+}
